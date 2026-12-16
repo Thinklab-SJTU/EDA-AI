@@ -10,7 +10,7 @@ import argparse
 from time import time
 import numpy as np
 import pandas as pd
-from utils import get_input_parameters_ibm, read_input_info
+from utils import get_input_parameters_ibm, read_input_info, load_checkpoint
 from REST_tool.REST_utils import Evaluator, transform_inputs
 from preprocess.grid import Grid
 import torchvision.transforms as transforms
@@ -67,7 +67,7 @@ def inference(args):
                                  batch_size, 
                                  degree, 
                                  seed)
-        checkpoint = torch.load(rest_ckp_dir, map_location=device)
+        checkpoint = load_checkpoint(rest_ckp_dir, map_location=device)
         REST_model.actor.load_state_dict(checkpoint['actor_state_dict'])
         REST_model.actor.eval()
         
@@ -107,7 +107,7 @@ def inference(args):
     path = path + f'version_{max_version}/checkpoints/'
     path = path + list(filter(lambda x: x[:4] == 'best', os.listdir(path)))[0]
     
-    checkpoint = torch.load(path, map_location=device)
+    checkpoint = load_checkpoint(path, map_location=device)
     model.load_state_dict(checkpoint["state_dict"])
     split_size = 64
     
