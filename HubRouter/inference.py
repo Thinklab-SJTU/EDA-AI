@@ -68,7 +68,7 @@ def inference(args):
                                  degree, 
                                  seed)
         checkpoint = load_checkpoint(rest_ckp_dir, map_location=device)
-        REST_model.actor.load_state_dict(checkpoint['actor_state_dict'])
+        REST_model.load_state_dict(checkpoint['state_dict'])
         REST_model.actor.eval()
         
     evaluator = Evaluator(path=os.getcwd() + '/REST_tool/algorithms/libeval.so') # We borrow the evaluator from REST
@@ -446,7 +446,7 @@ def inference(args):
                         transformed_batches = transformed_batches.cpu().detach().numpy()
                         lengths_list = []
                         for t in range(8):
-                            lengths = evaluator.eval_batch(transformed_batches[t:t+1], outputs,  REST_model.actor.degree)
+                            lengths = evaluator.eval_batch(transformed_batches[t:t+1], outputs[t:t+1], REST_model.actor.degree)
                             lengths_list.append(lengths)
                         aligned_generated_routing_twl += min(lengths_list)
 
