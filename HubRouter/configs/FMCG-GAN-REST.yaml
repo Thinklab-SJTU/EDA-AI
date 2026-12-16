@@ -1,5 +1,5 @@
 base:
-  seed: 1
+  seed: 0
   # ckpt_path: checkpoint/
   ckpt_path: None
   ckpt_dir: checkpoint/

@@ -462,7 +462,7 @@ class ACInterface(pl.LightningModule):
         predictions = self.critic(input)
     
         lengths = self.evaluator.eval_batch(batch.cpu().detach().numpy(), outputs.cpu().detach().numpy(), self.degree)
-        length_tensor = lengths.detach().type(torch.float).to(self.device)
+        length_tensor = torch.tensor(lengths, dtype=torch.float, device=self.device)
         
         with torch.no_grad():
             disadvantage = length_tensor - predictions
