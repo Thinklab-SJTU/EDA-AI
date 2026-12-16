@@ -74,6 +74,7 @@ python inference.py --model GAN --case ISPD
 ```
 
 ## Requirements:
++ Python 3.11
 + pip install -r requirements.txt
 
 ## Citations:
